@@ -307,6 +307,16 @@ class _ImagePreviewState extends State<ImagePreview> {
     }
   }
 
+  void _handleLongPress() {
+    if (widget.onLongPressHandler == null) return;
+    widget.onLongPressHandler!(
+        context,
+        PreviewData(
+          type: Type.image,
+          image: widget.data,
+        ));
+  }
+
   @override
   Widget build(BuildContext context) {
     // 如果是web环境，直接加载网络图片
@@ -432,16 +442,7 @@ class _ImagePreviewState extends State<ImagePreview> {
           child: Opacity(
             opacity: _livePlaying ? 0 : 1,
             child: GestureDetector(
-              onLongPress: () {
-                if (widget.onLongPressHandler != null) {
-                  widget.onLongPressHandler!(
-                      context,
-                      PreviewData(
-                        type: Type.image,
-                        image: widget.data,
-                      ));
-                }
-              },
+              onLongPress: _handleLongPress,
               child: PhotoView(
                 imageProvider: imageProvide,
                 loadingBuilder: loadImage == null
@@ -471,6 +472,15 @@ class _ImagePreviewState extends State<ImagePreview> {
             ),
           ),
         ),
+        // 实况视频播放时图片层不接收指针事件，单独提供长按响应，
+        // 保证任何播放状态下长按都可用
+        if (_livePlaying)
+          Positioned.fill(
+            child: GestureDetector(
+              behavior: HitTestBehavior.translucent,
+              onLongPress: _handleLongPress,
+            ),
+          ),
         if (_isLivePhoto) _buildLiveButton(),
       ],
     );

@@ -134,8 +134,8 @@ class _MyHomePageState extends State<MyHomePage> {
                         ),
                       );
                     },
-                    onLongPressHandler: (con, url) =>
-                        debugPrint(preview.image?.url),
+                    onLongPressHandler: (con, da) =>
+                        debugPrint('onLongPressHandler ${da.toJson()}'),
                     onPageChanged: (i) async {
                       debugPrint('onPageChanged $i');
                     },

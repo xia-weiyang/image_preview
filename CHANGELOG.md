@@ -1,3 +1,5 @@
+## 1.3.24
+* Fix the problem that long press does not work while live photo video is playing.
 ## 1.3.23
 * Support Live Photo.
 ## 1.3.22
