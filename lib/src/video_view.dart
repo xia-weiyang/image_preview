@@ -128,23 +128,13 @@ class VideoPreviewState extends State<VideoPreview> {
             if (_playPrepared)
               Align(
                 alignment: Alignment.center,
-                child: Builder(builder: (context) {
-                  var rotationCorrection = 0;
-                  try {
-                    rotationCorrection = _controller!.value.rotationCorrection;
-                  } catch (e) {}
-                  var aspectRatio = _controller!.value.aspectRatio;
-                  if (rotationCorrection == 90 || rotationCorrection == 270) {
-                    aspectRatio = 1 / aspectRatio;
-                  }
-                  return AspectRatio(
-                    aspectRatio: aspectRatio,
-                    child: Hero(
-                      child: VideoPlayer(_controller!),
-                      tag: widget.heroTag,
-                    ),
-                  );
-                }),
+                child: AspectRatio(
+                  aspectRatio: _controller!.value.aspectRatio,
+                  child: Hero(
+                    child: VideoPlayer(_controller!),
+                    tag: widget.heroTag,
+                  ),
+                ),
               ),
             if (!_playPrepared &&
                 (kIsWeb ||

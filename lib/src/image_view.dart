@@ -489,19 +489,14 @@ class _ImagePreviewState extends State<ImagePreview> {
   /// 实况图视频画面，播放时覆盖在图片之上
   Widget _buildLiveVideo() {
     final controller = _liveController!;
-    var rotationCorrection = 0;
-    try {
-      rotationCorrection = controller.value.rotationCorrection;
-    } catch (e) {}
-    var aspectRatio = controller.value.aspectRatio;
-    if (rotationCorrection == 90 || rotationCorrection == 270) {
-      aspectRatio = 1 / aspectRatio;
-    }
+    // VideoPlayer 内部已根据 rotationCorrection 自动旋转画面，
+    // 且 aspectRatio 已是旋转后的显示比例，此处不能再二次补偿，
+    // 否则 Android（如小米）上会出现播放方向异常
     return Align(
       alignment: Alignment.center,
       child: IgnorePointer(
         child: AspectRatio(
-          aspectRatio: aspectRatio,
+          aspectRatio: controller.value.aspectRatio,
           child: VideoPlayer(controller),
         ),
       ),
